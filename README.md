@@ -43,7 +43,7 @@ id,name,date,time,description,reminder
 3,Assignment,2026-12-20,23:59,Submit report,120
 ```
 
-We can create this file in Excel and save it as a CSV file called `events.csv`. Dates should use YYYY-MM-DD and times should use the 24-hour HH:MM format.
+We are creating this file in Excel and save it as a CSV file called `event_reminders.csv`. Dates should use MM/DD/YYYY and times should use the 24-hour HH:MM format.
 
 If we change the CSV in Excel, we need to save and close it before restarting the Python program.
 
@@ -78,17 +78,17 @@ For example, if an event starts at 10:00 AM and the reminder is set to 60 minute
 
 ## Team Members
 
-**Member A:**
+**Robin Zhu:**
 - Main menu and CSV file handling
 - View, add, and search events
 - Input validation
 
-**Member B:**
+**Gonzalo Morales-Santana:**
 - Edit and delete events
 - Set reminders
 - Check and display alerts
 
-Both team members will work together to combine their code, test the program, fix errors, and prepare the final project.
+We will work together to combine code, test the program, and fix errors. 
 
 ## Testing
 
