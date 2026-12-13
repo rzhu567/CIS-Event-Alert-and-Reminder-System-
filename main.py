@@ -1,3 +1,6 @@
+from file_manager import load_events 
+from event_entry import display_events
+
 def display_menu(): 
     print("\n===== EVENT ALERT AND REMINDER SYSTEM =====") 
     print("1. View all events") 
@@ -10,6 +13,7 @@ def display_menu():
     print("8. Exit") 
 
 def main(): 
+    events = load_events()
     choice = "" 
 
     while choice != "8": 
@@ -17,7 +21,7 @@ def main():
         choice = input("Enter your choice (1-8): ") 
 
         if choice == "1": 
-            print("View events") 
+            display_events(events) 
 
         elif choice == "2": 
             print("Add event") 

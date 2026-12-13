@@ -3,8 +3,9 @@ import csv
 def load_events(): 
     events = [] 
 
-    file = open("event_reminder.csv", "r") 
+    file = open("event_reminders.csv", "r") 
     reader = csv.reader(file) 
+    next(reader) # Skip the header row 
 
     for row in reader: 
         event = {
@@ -19,4 +20,5 @@ def load_events():
         events.append(event) 
     file.close() 
 
-    return events 
+    return events  
+
