@@ -22,3 +22,17 @@ def load_events():
 
     return events  
 
+def save_events(events): 
+    file = open("event_reminders.csv", "w") 
+
+    print("id,name,date,time,description,reminder", file=file) 
+
+    for event in events:
+        print(event["id"], 
+              event["name"], 
+              event["date"], 
+              event["time"], 
+              event["description"], 
+              event["reminder"], 
+              sep=",", file=file) 
+    file.close()

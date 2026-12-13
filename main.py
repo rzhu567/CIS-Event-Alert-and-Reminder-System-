@@ -1,6 +1,5 @@
-from file_manager import load_events 
-from event_entry import display_events
-
+from file_manager import load_events, save_events
+from event_entry import display_events, add_event, search_events
 def display_menu(): 
     print("\n===== EVENT ALERT AND REMINDER SYSTEM =====") 
     print("1. View all events") 
@@ -24,10 +23,13 @@ def main():
             display_events(events) 
 
         elif choice == "2": 
-            print("Add event") 
+            updated_events = add_event(events) 
+            save_events(updated_events) 
+            events = updated_events
+            print("Event added successfully!")
 
         elif choice == "3": 
-            print("Search for event") 
+            search_events(events) 
         elif choice == "4": 
             print("Edit event") 
         elif choice == "5": 
