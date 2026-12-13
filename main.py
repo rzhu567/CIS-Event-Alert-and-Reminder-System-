@@ -1,5 +1,7 @@
 from file_manager import load_events, save_events
 from event_entry import display_events, add_event, search_events
+from event_updates import delete_event, edit_event, set_reminder
+from reminder_manager import check_alerts
 def display_menu(): 
     print("\n===== EVENT ALERT AND REMINDER SYSTEM =====") 
     print("1. View all events") 
@@ -13,7 +15,11 @@ def display_menu():
 
 def main(): 
     events = load_events()
-    choice = "" 
+
+    if events is None: 
+        print("Unable to load events.")
+        return 
+    choice = ""
 
     while choice != "8": 
         display_menu() 
@@ -31,13 +37,26 @@ def main():
         elif choice == "3": 
             search_events(events) 
         elif choice == "4": 
-            print("Edit event") 
+            updated_events = edit_event(events)
+            if updated_events != events:
+                save_events(updated_events)
+                events = updated_events
+                print("Event updated successfully!")
         elif choice == "5": 
-            print("Delete event")  
+            updated_events = delete_event(events)
+            if updated_events != events:
+                save_events(updated_events)
+                events = updated_events
+                print("Event deleted successfully!")
         elif choice == "6": 
-            print("Set reminder") 
+            updated_events = set_reminder(events)
+
+            if updated_events != events:
+                save_events(updated_events)
+                events = updated_events
+                print("Reminder updated successfully!")
         elif choice == "7": 
-            print("Check alerts") 
+            check_alerts(events) 
         elif choice == "8": 
             print("Goodbye!")
 
